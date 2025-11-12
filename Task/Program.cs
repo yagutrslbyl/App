@@ -7,7 +7,7 @@ class Program
     static void Main()
     {
 
-        List<Classroom> classrooms = new List<Classroom>();
+        List<Classroom> classrooms = DataStorage.LoadData();
         List<Student> students = new List<Student>();
         while (true)
         {
@@ -55,6 +55,7 @@ class Program
                         Classroom newClassroom = new(name, classroomType1);
                         classrooms.Add(newClassroom);
                         Console.WriteLine("Classroom yaradildi");
+                        DataStorage.SavaData(classrooms);
                     }
                     catch (ClassroomNotFoundException ex)
                     {
@@ -96,6 +97,7 @@ class Program
                         selectedClass.AddStudent(newStudent);
                         DataStorage.SaveData(classrooms);
                         Console.WriteLine("Sagird yaradildi");
+                        DataStorage.SavaData(classrooms);
                         break;
 
                     }
@@ -155,6 +157,7 @@ class Program
                         Console.WriteLine("Silinecek telebenin Id-sini daxil edin:");
                         int id = int.Parse(Console.ReadLine());
                         willDeleted.Delete(id);
+                        DataStorage.SavaData(classrooms);
                     }
                     break;
                 default:
